@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRONFORGE — Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&family=Barlow:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:#080808; --steel:#111; --mid:#1a1a1a; --light:#242424;
+      --red:#e8002d; --orange:#ff6b00; --text:#f0ede8; --muted:#888; --dim:#555;
+      --border:rgba(255,255,255,.07); --font-d:'Bebas Neue',sans-serif;
+      --font-c:'Barlow Condensed',sans-serif; --font-b:'Barlow',sans-serif;
+      --font-m:'JetBrains Mono',monospace;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--text);font-family:var(--font-b);display:flex;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--red);color:#fff}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-thumb{background:var(--light);border-radius:2px}
+
+    /* Sidebar */
+    .sidebar{
+      width:260px;flex-shrink:0;
+      background:var(--steel);border-right:1px solid var(--border);
+      position:sticky;top:0;height:100vh;overflow-y:auto;
+      padding:32px 24px;
+      display:flex;flex-direction:column;gap:0;
+    }
+    .sidebar__logo{font-family:var(--font-d);font-size:22px;letter-spacing:3px;margin-bottom:8px}
+    .sidebar__logo span{color:var(--red)}
+    .sidebar__version{font-family:var(--font-m);font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:32px}
+    .sidebar__group{margin-bottom:28px}
+    .sidebar__group-title{
+      font-family:var(--font-c);font-size:10px;letter-spacing:3px;text-transform:uppercase;
+      color:var(--dim);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);
+    }
+    .sidebar__link{
+      display:block;font-family:var(--font-c);font-size:14px;letter-spacing:.5px;
+      color:var(--muted);padding:6px 8px;border-radius:3px;transition:all .2s;
+      border-left:2px solid transparent;
+    }
+    .sidebar__link:hover,.sidebar__link.active{color:var(--text);border-left-color:var(--red);background:rgba(255,255,255,.03)}
+
+    /* Main */
+    .content{flex:1;padding:60px 72px;max-width:900px}
+    h1{font-family:var(--font-d);font-size:clamp(40px,5vw,64px);letter-spacing:2px;margin-bottom:8px}
+    h1 span{color:var(--red)}
+    h2{font-family:var(--font-d);font-size:36px;letter-spacing:1.5px;margin:60px 0 20px;padding-top:60px;border-top:1px solid var(--border)}
+    h3{font-family:var(--font-c);font-size:20px;letter-spacing:1px;font-weight:600;color:var(--text);margin:32px 0 12px}
+    p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:16px}
+    ul{margin:0 0 16px 0;padding:0}
+    li{font-size:14px;color:var(--muted);padding:5px 0 5px 20px;position:relative;line-height:1.6}
+    li::before{content:'—';position:absolute;left:0;color:var(--red)}
+
+    /* Hero banner */
+    .doc-hero{
+      background:linear-gradient(135deg,var(--steel) 0%,var(--mid) 100%);
+      border:1px solid var(--border);border-radius:4px;padding:40px;
+      margin-bottom:48px;position:relative;overflow:hidden;
+    }
+    .doc-hero::before{
+      content:'DOCS';position:absolute;right:-20px;top:-20px;
+      font-family:var(--font-d);font-size:120px;color:rgba(255,255,255,.02);line-height:1;
+    }
+    .doc-hero p{color:rgba(240,237,232,.7);margin-bottom:0}
+
+    /* Badge */
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;
+      font-family:var(--font-m);font-size:11px;
+      padding:4px 10px;border-radius:3px;margin-right:6px;
+    }
+    .badge--red   {background:rgba(232,0,45,.15);color:var(--red);border:1px solid rgba(232,0,45,.3)}
+    .badge--green {background:rgba(0,200,100,.1); color:#4caf50;  border:1px solid rgba(0,200,100,.25)}
+    .badge--blue  {background:rgba(50,100,255,.1);color:#7090ff;  border:1px solid rgba(50,100,255,.25)}
+    .badge--gray  {background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border)}
+
+    /* Code block */
+    pre{
+      background:var(--steel);border:1px solid var(--border);border-radius:4px;
+      padding:20px 24px;overflow-x:auto;margin:16px 0 24px;
+      border-left:3px solid var(--red);
+    }
+    code{font-family:var(--font-m);font-size:13px;color:#e8d5b5;line-height:1.7}
+    p code,li code{
+      font-family:var(--font-m);font-size:12px;color:var(--red);
+      background:rgba(232,0,45,.08);padding:2px 6px;border-radius:2px;
+    }
+
+    /* Table */
+    .table-wrap{overflow-x:auto;margin:16px 0 28px}
+    table{width:100%;border-collapse:collapse}
+    th{
+      font-family:var(--font-c);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+      color:var(--muted);text-align:left;padding:10px 16px;
+      border-bottom:1px solid var(--border);background:var(--steel);
+    }
+    td{font-size:14px;color:var(--muted);padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.03)}
+    td:first-child{font-family:var(--font-m);font-size:12px;color:var(--text)}
+    tr:hover td{background:rgba(255,255,255,.02)}
+
+    /* Callout */
+    .callout{
+      padding:20px 24px;border-radius:4px;margin:20px 0;
+      border-left:3px solid;
+    }
+    .callout--info  {background:rgba(50,100,255,.06);border-color:#7090ff}
+    .callout--warn  {background:rgba(255,165,0,.07); border-color:#ff9800}
+    .callout--tip   {background:rgba(0,200,100,.06); border-color:#4caf50}
+    .callout p{margin:0;font-size:14px}
+    .callout strong{color:var(--text)}
+
+    /* Color swatch */
+    .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:16px 0 24px}
+    .swatch{border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+    .swatch__color{height:52px}
+    .swatch__info{padding:8px 10px;background:var(--steel)}
+    .swatch__name{font-family:var(--font-c);font-size:12px;letter-spacing:.5px;color:var(--text)}
+    .swatch__val {font-family:var(--font-m);font-size:10px;color:var(--muted);margin-top:2px}
+
+    /* File tree */
+    .file-tree{
+      background:var(--steel);border:1px solid var(--border);border-radius:4px;
+      padding:24px;font-family:var(--font-m);font-size:13px;line-height:1.9;
+      border-left:3px solid var(--orange);
+    }
+    .file-tree .dir{color:var(--orange)}
+    .file-tree .file{color:var(--muted)}
+    .file-tree .file.html{color:#e06c75}
+    .file-tree .file.css{color:#61aeee}
+    .file-tree .file.js{color:#d19a66}
+    .file-tree .file.txt{color:var(--dim)}
+
+    /* Back link */
+    .back-link{
+      display:inline-flex;align-items:center;gap:8px;
+      font-family:var(--font-c);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+      color:var(--muted);margin-bottom:40px;transition:color .2s;
+    }
+    .back-link:hover{color:var(--red)}
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar__logo">IRON<span>FORGE</span></div>
+  <div class="sidebar__version">v1.0.0 — May 2026</div>
+
+  <div class="sidebar__group">
+    <div class="sidebar__group-title">Getting Started</div>
+    <a class="sidebar__link active" href="#overview">Overview</a>
+    <a class="sidebar__link" href="#structure">File Structure</a>
+    <a class="sidebar__link" href="#quickstart">Quick Start</a>
+  </div>
+
+  <div class="sidebar__group">
+    <div class="sidebar__group-title">Styles</div>
+    <a class="sidebar__link" href="#css-vars">CSS Variables</a>
+    <a class="sidebar__link" href="#typography">Typography</a>
+    <a class="sidebar__link" href="#colors">Color System</a>
+    <a class="sidebar__link" href="#utilities">Utilities</a>
+  </div>
+
+  <div class="sidebar__group">
+    <div class="sidebar__group-title">Components</div>
+    <a class="sidebar__link" href="#nav">Navigation</a>
+    <a class="sidebar__link" href="#hero">Hero</a>
+    <a class="sidebar__link" href="#buttons">Buttons</a>
+    <a class="sidebar__link" href="#cards">Cards</a>
+    <a class="sidebar__link" href="#pricing">Pricing</a>
+    <a class="sidebar__link" href="#footer">Footer</a>
+  </div>
+
+  <div class="sidebar__group">
+    <div class="sidebar__group-title">JavaScript</div>
+    <a class="sidebar__link" href="#js-main">main.js</a>
+    <a class="sidebar__link" href="#js-anim">animations.js</a>
+    <a class="sidebar__link" href="#data-attrs">Data Attributes</a>
+  </div>
+
+  <div class="sidebar__group">
+    <div class="sidebar__group-title">Reference</div>
+    <a class="sidebar__link" href="#responsive">Responsive</a>
+    <a class="sidebar__link" href="#performance">Performance</a>
+    <a class="sidebar__link" href="#changelog">Changelog</a>
+  </div>
+</aside>
+
+<!-- Main content -->
+<main class="content">
+
+  <a href="../index.html" class="back-link">← Back to Site</a>
+
+  <!-- Hero -->
+  <div class="doc-hero" id="overview">
+    <h1>IRON<span>FORGE</span><br>Documentation</h1>
+    <p>Complete developer reference for the IronForge gym template. Covers structure, CSS variables, components, JS APIs, and customisation guidance.</p>
+    <div style="margin-top:20px">
+      <span class="badge badge--green">v1.0.0</span>
+      <span class="badge badge--blue">HTML5</span>
+      <span class="badge badge--blue">CSS3</span>
+      <span class="badge badge--blue">Vanilla JS</span>
+      <span class="badge badge--gray">No dependencies</span>
+    </div>
+  </div>
+
+  <!-- File Structure -->
+  <h2 id="structure">File Structure</h2>
+  <p>The template ships as a self-contained folder. No build step required — open <code>index.html</code> directly in a browser or deploy to any static host.</p>
+
+  <div class="file-tree">
+<span class="dir">IRONFORGE/</span>
+├── <span class="file html">index.html</span>          &nbsp;← Main page
+├── <span class="dir">assets/</span>
+│   ├── <span class="dir">css/</span>
+│   │   ├── <span class="file css">main.css</span>       &nbsp;← Variables, reset, utilities
+│   │   └── <span class="file css">components.css</span> &nbsp;← All UI components
+│   ├── <span class="dir">js/</span>
+│   │   ├── <span class="file js">main.js</span>        &nbsp;← Core interactions
+│   │   └── <span class="file js">animations.js</span>  &nbsp;← Advanced effects
+│   ├── <span class="dir">images/</span>               &nbsp;← Replace with your photos
+│   └── <span class="dir">fonts/</span>                &nbsp;← Self-hosted font files
+├── <span class="dir">documentation/</span>
+│   └── <span class="file html">index.html</span>       &nbsp;← This file
+└── <span class="file txt">README.txt</span>            &nbsp;← Quick-start notes
+  </div>
+
+  <!-- Quick Start -->
+  <h2 id="quickstart">Quick Start</h2>
+
+  <h3>1. Open locally</h3>
+  <p>No server needed. Simply double-click <code>index.html</code> or open via your code editor's live-server extension.</p>
+
+  <h3>2. Change brand colours</h3>
+  <p>All colours live in <code>main.css</code> under <code>:root</code>. The two values you'll touch most:</p>
+  <pre><code>:root {
+  --red:    #e8002d;   /* Primary accent — change to your brand colour */
+  --orange: #ff6b00;   /* Secondary accent — used in gradients         */
+}</code></pre>
+
+  <h3>3. Swap content</h3>
+  <p>Edit <code>index.html</code> directly. Text, program names, trainer info, and prices are all plain HTML — no JSON config needed.</p>
+
+  <h3>4. Add real images</h3>
+  <p>Place photos in <code>assets/images/</code>. The hero background and trainer cards use emoji placeholders — replace the background style on <code>.trainer-card__photo--N</code>:</p>
+  <pre><code>.trainer-card__photo--1 {
+  background: url('../images/trainer-marcus.jpg') center/cover no-repeat;
+}</code></pre>
+
+  <!-- CSS Variables -->
+  <h2 id="css-vars">CSS Variables</h2>
+  <p>All design tokens are declared once in <code>:root</code> inside <code>main.css</code>. Override them per-section by re-declaring on a parent element.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Variable</th><th>Default</th><th>Usage</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>--black</td><td>#080808</td><td>Page background</td></tr>
+        <tr><td>--steel</td><td>#111111</td><td>Card backgrounds</td></tr>
+        <tr><td>--red</td><td>#e8002d</td><td>Primary accent, CTAs</td></tr>
+        <tr><td>--red-hover</td><td>#ff0033</td><td>Button hover state</td></tr>
+        <tr><td>--orange</td><td>#ff6b00</td><td>Gradient endpoint, stars</td></tr>
+        <tr><td>--text</td><td>#f0ede8</td><td>Primary text</td></tr>
+        <tr><td>--muted</td><td>#888888</td><td>Secondary text</td></tr>
+        <tr><td>--border</td><td>rgba(255,255,255,.07)</td><td>Dividers, card borders</td></tr>
+        <tr><td>--gutter</td><td>60px</td><td>Section side padding</td></tr>
+        <tr><td>--nav-h</td><td>80px</td><td>Navigation height</td></tr>
+        <tr><td>--t-base</td><td>0.25s ease</td><td>Standard transition</td></tr>
+        <tr><td>--shadow-red</td><td>0 8px 32px rgba(232,0,45,.28)</td><td>CTA button shadow</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Typography -->
+  <h2 id="typography">Typography</h2>
+  <p>Three font families are loaded from Google Fonts: <strong>Bebas Neue</strong> (display), <strong>Barlow Condensed</strong> (labels, buttons, UI), and <strong>Barlow</strong> (body copy).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>Font</th><th>Size</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>.type-hero</td><td>Bebas Neue</td><td>clamp(80px, 12vw, 160px)</td><td>Hero headline</td></tr>
+        <tr><td>.type-xl</td><td>Bebas Neue</td><td>clamp(56px, 7vw, 96px)</td><td>Section titles</td></tr>
+        <tr><td>.type-lg</td><td>Bebas Neue</td><td>clamp(40px, 5vw, 68px)</td><td>Sub-headings</td></tr>
+        <tr><td>.type-label</td><td>Barlow Condensed</td><td>11px / 3.5px tracking</td><td>Section eyebrows</td></tr>
+        <tr><td>(default)</td><td>Barlow</td><td>15–18px</td><td>Body text</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Colors -->
+  <h2 id="colors">Color System</h2>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch__color" style="background:#080808"></div><div class="swatch__info"><div class="swatch__name">Black</div><div class="swatch__val">--black</div></div></div>
+    <div class="swatch"><div class="swatch__color" style="background:#111"></div><div class="swatch__info"><div class="swatch__name">Steel</div><div class="swatch__val">--steel</div></div></div>
+    <div class="swatch"><div class="swatch__color" style="background:#e8002d"></div><div class="swatch__info"><div class="swatch__name">Red</div><div class="swatch__val">--red</div></div></div>
+    <div class="swatch"><div class="swatch__color" style="background:#ff6b00"></div><div class="swatch__info"><div class="swatch__name">Orange</div><div class="swatch__val">--orange</div></div></div>
+    <div class="swatch"><div class="swatch__color" style="background:#f0ede8"></div><div class="swatch__info"><div class="swatch__name">Text</div><div class="swatch__val">--text</div></div></div>
+    <div class="swatch"><div class="swatch__color" style="background:#888"></div><div class="swatch__info"><div class="swatch__name">Muted</div><div class="swatch__val">--muted</div></div></div>
+  </div>
+
+  <!-- Navigation -->
+  <h2 id="nav">Navigation</h2>
+  <p>The nav uses <code>.nav</code> as the root class. It starts transparent and gains <code>.is-scrolled</code> once the user scrolls past 60px, activating a blurred dark background.</p>
+  <pre><code>&lt;!-- Active link (auto-set by JS on scroll) --&gt;
+&lt;a href="#programs" class="is-active"&gt;Programs&lt;/a&gt;
+
+&lt;!-- Mobile drawer toggled by .nav__burger --&gt;
+&lt;nav class="nav__drawer is-open"&gt;...&lt;/nav&gt;</code></pre>
+
+  <!-- Buttons -->
+  <h2 id="buttons">Buttons</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>Style</th></tr></thead>
+      <tbody>
+        <tr><td>.btn .btn--primary</td><td>Red fill, clip-path parallelogram</td></tr>
+        <tr><td>.btn .btn--outline</td><td>Transparent, border, clip-path</td></tr>
+        <tr><td>.btn .btn--ghost</td><td>Text-only with animated arrow</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--tip">
+    <p><strong>Tip:</strong> Add <code>data-magnetic="0.3"</code> to any button to enable the magnetic hover effect from <code>animations.js</code>.</p>
+  </div>
+
+  <!-- JS: main.js -->
+  <h2 id="js-main">main.js</h2>
+  <p>Handles all core page interactions. Modules:</p>
+  <ul>
+    <li><strong>Custom cursor</strong> — dual dot + ring with lerp lag</li>
+    <li><strong>Nav scroll state</strong> — adds <code>.is-scrolled</code> at 60px</li>
+    <li><strong>Active nav links</strong> — IntersectionObserver per section</li>
+    <li><strong>Mobile drawer</strong> — burger toggle + backdrop close</li>
+    <li><strong>Scroll reveal</strong> — <code>.reveal</code> and <code>.reveal-grid</code> classes</li>
+    <li><strong>Animated counters</strong> — triggered on <code>data-count</code> elements</li>
+    <li><strong>Program filter</strong> — data-filter / data-category buttons</li>
+    <li><strong>Smooth scroll</strong> — offset accounts for fixed nav height</li>
+    <li><strong>Hero parallax</strong> — lightweight rAF-based shape movement</li>
+  </ul>
+
+  <!-- JS: animations.js -->
+  <h2 id="js-anim">animations.js</h2>
+  <ul>
+    <li><strong>Scroll progress bar</strong> — red 2px line at very top of viewport</li>
+    <li><strong>Hero title split</strong> — per-letter stagger on <code>.hero__title .line</code> spans</li>
+    <li><strong>Magnetic buttons</strong> — requires <code>data-magnetic</code> attribute</li>
+    <li><strong>Typewriter</strong> — targets <code>[data-typewriter="phrase1|phrase2"]</code></li>
+    <li><strong>Counters</strong> — eased number animation with prefix/suffix support</li>
+    <li><strong>Card tilt</strong> — 3D perspective tilt on <code>data-tilt</code> elements</li>
+    <li><strong>Line reveal</strong> — stagger children of <code>.reveal-lines</code></li>
+  </ul>
+
+  <!-- Data Attributes -->
+  <h2 id="data-attrs">Data Attributes API</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Value</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>data-count</td><td>number (e.g. 2400)</td><td>Animate number from 0 to value</td></tr>
+        <tr><td>data-suffix</td><td>string (e.g. "+")</td><td>Appended after counter value</td></tr>
+        <tr><td>data-prefix</td><td>string (e.g. "$")</td><td>Prepended before counter value</td></tr>
+        <tr><td>data-magnetic</td><td>float (0.1–0.6)</td><td>Magnetic hover strength</td></tr>
+        <tr><td>data-tilt</td><td>float (2–12)</td><td>3D card tilt intensity</td></tr>
+        <tr><td>data-filter</td><td>string / "all"</td><td>Programs filter button</td></tr>
+        <tr><td>data-category</td><td>string</td><td>Programs card category</td></tr>
+        <tr><td>data-monthly</td><td>number</td><td>Price to show in monthly mode</td></tr>
+        <tr><td>data-annual</td><td>number</td><td>Price to show in annual mode</td></tr>
+        <tr><td>data-typewriter</td><td>"phrase1|phrase2"</td><td>Cycling typewriter text</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Responsive -->
+  <h2 id="responsive">Responsive Breakpoints</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Breakpoint</th><th>Gutter</th><th>Notable changes</th></tr></thead>
+      <tbody>
+        <tr><td>≥ 1200px</td><td>60px</td><td>Full 3-column layouts</td></tr>
+        <tr><td>< 1200px</td><td>40px</td><td>Gutter shrinks</td></tr>
+        <tr><td>< 1024px</td><td>40px</td><td>Programs → 2 col; pricing → 1 col; hero stats hidden</td></tr>
+        <tr><td>< 768px</td><td>24px</td><td>Mobile nav drawer; all grids → 1 col; testi carousel</td></tr>
+        <tr><td>< 480px</td><td>20px</td><td>Stats band → 1 col; footer → 1 col</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Performance -->
+  <h2 id="performance">Performance Notes</h2>
+  <ul>
+    <li>All animations use <code>transform</code> and <code>opacity</code> only — no layout thrashing</li>
+    <li>IntersectionObserver used for all scroll effects — no scroll event polling</li>
+    <li>Google Fonts loaded with <code>display=swap</code> for instant text render</li>
+    <li>Cursor ring uses rAF lerp — pauses automatically when tab is hidden</li>
+    <li>Parallax uses a <code>ticking</code> flag to prevent duplicate rAF calls</li>
+  </ul>
+
+  <div class="callout callout--info">
+    <p><strong>Lighthouse tip:</strong> For production, self-host the Google Fonts files in <code>assets/fonts/</code> and use <code>@font-face</code> declarations to eliminate the external request and improve CLS score.</p>
+  </div>
+
+  <!-- Changelog -->
+  <h2 id="changelog">Changelog</h2>
+  <h3>v1.0.0 — May 2026</h3>
+  <ul>
+    <li>Initial release</li>
+    <li>Full responsive layout across 5 breakpoints</li>
+    <li>Custom cursor with lerp ring</li>
+    <li>Scroll-triggered reveal animations</li>
+    <li>Monthly / Annual pricing toggle</li>
+    <li>Program category filter</li>
+    <li>Magnetic button effect</li>
+    <li>Hero letter-split entrance animation</li>
+    <li>Scroll progress bar</li>
+    <li>Mobile drawer navigation</li>
+  </ul>
+
+  <div style="height:80px"></div>
+
+</main>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const links = document.querySelectorAll('.sidebar__link');
+  const headings = document.querySelectorAll('h2[id]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    headings.forEach(h => { if (window.scrollY >= h.offsetTop - 100) current = h.id; });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
